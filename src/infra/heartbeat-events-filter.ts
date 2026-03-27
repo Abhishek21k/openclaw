@@ -79,7 +79,11 @@ function isHeartbeatNoiseEvent(evt: string): boolean {
   return (
     isHeartbeatAckEvent(lower) ||
     lower.includes("heartbeat poll") ||
-    lower.includes("heartbeat wake")
+    lower.includes("heartbeat wake") ||
+    // Skip subagent task completion announcements to avoid heartbeat cascade loops.
+    // The main agent loop already handles these as a follow-up turn.
+    lower.includes("completed subagent task") ||
+    lower.includes("task_completion")
   );
 }
 
