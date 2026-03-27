@@ -439,6 +439,8 @@ function classify402Message(message: string): PaymentRequiredFailoverReason {
     return "rate_limit";
   }
 
+  // If we can't classify it as a transient rate limit, treat it as a billing/quota
+  // error that should still trigger failover.
   return "billing";
 }
 
